@@ -1,220 +1,144 @@
 # Entity Relationship Diagram - Freelancer Platform (Chen Notation)
 
 ```mermaid
-erDiagram
-    %% Ana Varlıklar (Entities) - Dikdörtgenler
-    Users {
-        Long id PK
-        String name
-        String email
-        String password
-        String role
-        String bio
-        String skills
-        Double ratingAverage
-        Integer totalReviews
-        String location
-        Boolean isVerified
-        DateTime createdAt
-        DateTime updatedAt
-        Boolean isActive
-        DateTime deletedAt
-    }
+graph TB
+    %% Ana Varlıklar (Entities) - Tek Çizgili Dikdörtgenler
+    Users["USERS"]
+    Projects["PROJECTS"]
+    Bids["BIDS"]
+    Messages["MESSAGES"]
+    Reviews["REVIEWS"]
+    Categories["CATEGORIES"]
+    Transactions["TRANSACTIONS"]
+    Notifications["NOTIFICATIONS"]
 
-    Projects {
-        Long id PK
-        String title
-        String description
-        Double budgetMin
-        Double budgetMax
-        DateTime deadline
-        String status
-        String attachment
-        Integer views
-        DateTime createdAt
-        DateTime updatedAt
-        Boolean isActive
-        DateTime deletedAt
-    }
+    %% İlişkiler (Relationships) - Tek Çizgili Elmaslar
+    Creates{"CREATES"}
+    Submits{"SUBMITS"}
+    Receives{"RECEIVES"}
+    Sends{"SENDS"}
+    Contains{"CONTAINS"}
+    Has{"HAS"}
+    Gives{"GIVES"}
+    Categorizes{"CATEGORIZES"}
+    Pays{"PAYS"}
+    Notifies{"NOTIFIES"}
 
-    Bids {
-        Long id PK
-        Double price
-        Integer durationDays
-        String coverLetter
-        String status
-        DateTime createdAt
-        DateTime updatedAt
-        Boolean isActive
-        DateTime deletedAt
-    }
-
-    Messages {
-        Long id PK
-        String content
-        DateTime dateSent
-        Boolean isRead
-        DateTime createdAt
-        DateTime updatedAt
-        Boolean isActive
-        DateTime deletedAt
-    }
-
-    Reviews {
-        Long id PK
-        Integer rating
-        String comment
-        DateTime dateGiven
-        DateTime createdAt
-        DateTime updatedAt
-        Boolean isActive
-        DateTime deletedAt
-    }
-
-    Categories {
-        Long id PK
-        String name
-        String description
-        DateTime createdAt
-        DateTime updatedAt
-        Boolean isActive
-        DateTime deletedAt
-    }
-
-    Transactions {
-        Long id PK
-        Double amount
-        String status
-        DateTime paymentDate
-        DateTime createdAt
-        DateTime updatedAt
-        Boolean isActive
-        DateTime deletedAt
-    }
-
-    Notifications {
-        Long id PK
-        String type
-        String message
-        Boolean isRead
-        DateTime createdAt
-        DateTime updatedAt
-        Boolean isActive
-        DateTime deletedAt
-    }
-
-    %% İlişkiler (Relationships) - Elmaslar
-    Creates {
-        DateTime createdAt
-        String role
-    }
-
-    Submits {
-        DateTime submittedAt
-        String status
-    }
-
-    Receives {
-        DateTime receivedAt
-        String status
-    }
-
-    Sends {
-        DateTime sentAt
-        String status
-    }
-
-    Contains {
-        DateTime linkedAt
-        String context
-    }
-
-    Has {
-        DateTime reviewedAt
-        String type
-    }
-
-    Gives {
-        DateTime givenAt
-        String type
-    }
-
-    Categorizes {
-        DateTime categorizedAt
-        String priority
-    }
-
-    Pays {
-        DateTime paidAt
-        String method
-    }
-
-    Notifies {
-        DateTime notifiedAt
-        String priority
-    }
-
-    %% Nitelikler (Attributes) - Ovalar
-    UserID {
-        Long value
-    }
-
-    ProjectID {
-        Long value
-    }
-
-    BidID {
-        Long value
-    }
-
-    MessageID {
-        Long value
-    }
-
-    ReviewID {
-        Long value
-    }
-
-    CategoryID {
-        Long value
-    }
-
-    TransactionID {
-        Long value
-    }
-
-    NotificationID {
-        Long value
-    }
+    %% Nitelikler (Attributes) - Kompakt Ovalar
+    UserID(["○ <u>UserID</u>"])
+    UserName(["○ Name"])
+    UserEmail(["○ Email"])
+    UserRole(["○ Role"])
+    UserSkills(["○ Skills"])
+    UserRating(["○ Rating"])
+    
+    ProjectID(["○ <u>ProjectID</u>"])
+    ProjectTitle(["○ Title"])
+    ProjectDesc(["○ Description"])
+    ProjectBudget(["○ Budget"])
+    ProjectDeadline(["○ Deadline"])
+    ProjectStatus(["○ Status"])
+    
+    BidID(["○ <u>BidID</u>"])
+    BidPrice(["○ Price"])
+    BidDuration(["○ Duration"])
+    BidStatus(["○ Status"])
+    
+    MessageID(["○ <u>MessageID</u>"])
+    MessageContent(["○ Content"])
+    MessageDate(["○ DateSent"])
+    
+    ReviewID(["○ <u>ReviewID</u>"])
+    ReviewRating(["○ Rating"])
+    ReviewComment(["○ Comment"])
+    
+    CategoryID(["○ <u>CategoryID</u>"])
+    CategoryName(["○ Name"])
+    
+    TransactionID(["○ <u>TransactionID</u>"])
+    TransactionAmount(["○ Amount"])
+    TransactionStatus(["○ Status"])
+    
+    NotificationID(["○ <u>NotificationID</u>"])
+    NotificationType(["○ Type"])
+    NotificationMessage(["○ Message"])
 
     %% Varlık-İlişki Bağlantıları
-    Users ||--o{ Creates : "Bir kullanıcı birçok proje oluşturabilir"
-    Projects ||--o{ Creates : "Bir proje bir kullanıcı tarafından oluşturulur"
+    Users ---|"1"| Creates
+    Creates ---|"N"| Projects
     
-    Users ||--o{ Submits : "Bir kullanıcı birçok teklif verebilir"
-    Bids ||--o{ Submits : "Bir teklif bir kullanıcı tarafından verilir"
+    Users ---|"1"| Submits
+    Submits ---|"N"| Bids
     
-    Projects ||--o{ Receives : "Bir proje birçok teklif alabilir"
-    Bids ||--o{ Receives : "Bir teklif bir proje için verilir"
+    Projects ---|"1"| Receives
+    Receives ---|"N"| Bids
     
-    Users ||--o{ Sends : "Kullanıcı mesaj gönderebilir"
-    Messages ||--o{ Sends : "Mesaj bir kullanıcı tarafından gönderilir"
+    Users ---|"1"| Sends
+    Sends ---|"N"| Messages
     
-    Projects ||--o{ Contains : "Bir proje birçok mesaj içerebilir"
-    Messages ||--o{ Contains : "Mesaj bir projeye bağlı olabilir"
+    Projects ---|"1"| Contains
+    Contains ---|"N"| Messages
     
-    Projects ||--o{ Has : "Bir proje birçok değerlendirme alabilir"
-    Reviews ||--o{ Has : "Değerlendirme bir proje için verilir"
+    Projects ---|"1"| Has
+    Has ---|"N"| Reviews
     
-    Users ||--o{ Gives : "Kullanıcı değerlendirme verebilir"
-    Reviews ||--o{ Gives : "Değerlendirme bir kullanıcı tarafından verilir"
+    Users ---|"1"| Gives
+    Gives ---|"N"| Reviews
     
-    Categories ||--o{ Categorizes : "Bir kategori birçok proje barındırabilir"
-    Projects ||--o{ Categorizes : "Proje bir kategoriye ait olabilir"
+    Categories ---|"1"| Categorizes
+    Categorizes ---|"N"| Projects
     
-    Users ||--o{ Pays : "Kullanıcı ödeme gönderebilir"
-    Transactions ||--o{ Pays : "İşlem bir kullanıcı tarafından yapılır"
+    Users ---|"1"| Pays
+    Pays ---|"N"| Transactions
     
-    Users ||--o{ Notifies : "Her kullanıcı birçok bildirim alabilir"
-    Notifications ||--o{ Notifies : "Bildirim bir kullanıcıya gönderilir"
+    Users ---|"1"| Notifies
+    Notifies ---|"N"| Notifications
+
+    %% Nitelik Bağlantıları - Kompakt
+    Users --- UserID
+    Users --- UserName
+    Users --- UserEmail
+    Users --- UserRole
+    Users --- UserSkills
+    Users --- UserRating
+
+    Projects --- ProjectID
+    Projects --- ProjectTitle
+    Projects --- ProjectDesc
+    Projects --- ProjectBudget
+    Projects --- ProjectDeadline
+    Projects --- ProjectStatus
+
+    Bids --- BidID
+    Bids --- BidPrice
+    Bids --- BidDuration
+    Bids --- BidStatus
+
+    Messages --- MessageID
+    Messages --- MessageContent
+    Messages --- MessageDate
+
+    Reviews --- ReviewID
+    Reviews --- ReviewRating
+    Reviews --- ReviewComment
+
+    Categories --- CategoryID
+    Categories --- CategoryName
+
+    Transactions --- TransactionID
+    Transactions --- TransactionAmount
+    Transactions --- TransactionStatus
+
+    Notifications --- NotificationID
+    Notifications --- NotificationType
+    Notifications --- NotificationMessage
+
+    %% Styling - Chen Notation Colors
+    classDef entity fill:#87ceeb,stroke:#4682b4,stroke-width:2px
+    classDef relationship fill:#daa520,stroke:#b8860b,stroke-width:2px
+    classDef attribute fill:#90ee90,stroke:#32cd32,stroke-width:2px
+
+    class Users,Projects,Bids,Messages,Reviews,Categories,Transactions,Notifications entity
+    class Creates,Submits,Receives,Sends,Contains,Has,Gives,Categorizes,Pays,Notifies relationship
+    class UserID,UserName,UserEmail,UserRole,UserSkills,UserRating,ProjectID,ProjectTitle,ProjectDesc,ProjectBudget,ProjectDeadline,ProjectStatus,BidID,BidPrice,BidDuration,BidStatus,MessageID,MessageContent,MessageDate,ReviewID,ReviewRating,ReviewComment,CategoryID,CategoryName,TransactionID,TransactionAmount,TransactionStatus,NotificationID,NotificationType,NotificationMessage attribute
 ```
