@@ -24,33 +24,57 @@ graph TB
     Pays{"PAYS"}
     Notifies{"NOTIFIES"}
 
-    %% Nitelikler (Attributes) - Ultra Kompakt Ovalar
+    %% Nitelikler (Attributes) - Kompakt Ovalar
     UserID(["○ <u>UserID</u>"])
     UserName(["○ Name"])
     UserEmail(["○ Email"])
+    UserPassword(["○ Password"])
+    UserRole(["○ Role"])
+    UserBio(["○ Bio"])
+    UserSkills(["○ Skills"])
+    UserRating(["○ Rating"])
+    UserLocation(["○ Location"])
+    UserVerified(["○ Verified"])
     
     ProjectID(["○ <u>ProjectID</u>"])
     ProjectTitle(["○ Title"])
-    ProjectBudget(["○ Budget"])
+    ProjectDesc(["○ Description"])
+    ProjectBudgetMin(["○ BudgetMin"])
+    ProjectBudgetMax(["○ BudgetMax"])
+    ProjectDeadline(["○ Deadline"])
+    ProjectStatus(["○ Status"])
+    ProjectAttachment(["○ Attachment"])
+    ProjectViews(["○ Views"])
     
     BidID(["○ <u>BidID</u>"])
     BidPrice(["○ Price"])
+    BidDuration(["○ Duration"])
+    BidCoverLetter(["○ CoverLetter"])
     BidStatus(["○ Status"])
     
     MessageID(["○ <u>MessageID</u>"])
     MessageContent(["○ Content"])
+    MessageDateSent(["○ DateSent"])
+    MessageIsRead(["○ IsRead"])
     
     ReviewID(["○ <u>ReviewID</u>"])
     ReviewRating(["○ Rating"])
+    ReviewComment(["○ Comment"])
+    ReviewDateGiven(["○ DateGiven"])
     
     CategoryID(["○ <u>CategoryID</u>"])
     CategoryName(["○ Name"])
+    CategoryDesc(["○ Description"])
     
     TransactionID(["○ <u>TransactionID</u>"])
     TransactionAmount(["○ Amount"])
+    TransactionStatus(["○ Status"])
+    TransactionPaymentDate(["○ PaymentDate"])
     
     NotificationID(["○ <u>NotificationID</u>"])
     NotificationType(["○ Type"])
+    NotificationMessage(["○ Message"])
+    NotificationIsRead(["○ IsRead"])
 
     %% Varlık-İlişki Bağlantıları
     Users ---|"1"| Creates
@@ -83,33 +107,57 @@ graph TB
     Users ---|"1"| Notifies
     Notifies ---|"N"| Notifications
 
-    %% Nitelik Bağlantıları - Ultra Kompakt
+    %% Nitelik Bağlantıları - Kompakt
     Users --- UserID
     Users --- UserName
     Users --- UserEmail
+    Users --- UserPassword
+    Users --- UserRole
+    Users --- UserBio
+    Users --- UserSkills
+    Users --- UserRating
+    Users --- UserLocation
+    Users --- UserVerified
 
     Projects --- ProjectID
     Projects --- ProjectTitle
-    Projects --- ProjectBudget
+    Projects --- ProjectDesc
+    Projects --- ProjectBudgetMin
+    Projects --- ProjectBudgetMax
+    Projects --- ProjectDeadline
+    Projects --- ProjectStatus
+    Projects --- ProjectAttachment
+    Projects --- ProjectViews
 
     Bids --- BidID
     Bids --- BidPrice
+    Bids --- BidDuration
+    Bids --- BidCoverLetter
     Bids --- BidStatus
 
     Messages --- MessageID
     Messages --- MessageContent
+    Messages --- MessageDateSent
+    Messages --- MessageIsRead
 
     Reviews --- ReviewID
     Reviews --- ReviewRating
+    Reviews --- ReviewComment
+    Reviews --- ReviewDateGiven
 
     Categories --- CategoryID
     Categories --- CategoryName
+    Categories --- CategoryDesc
 
     Transactions --- TransactionID
     Transactions --- TransactionAmount
+    Transactions --- TransactionStatus
+    Transactions --- TransactionPaymentDate
 
     Notifications --- NotificationID
     Notifications --- NotificationType
+    Notifications --- NotificationMessage
+    Notifications --- NotificationIsRead
 
     %% Styling - Chen Notation Colors
     classDef entity fill:#87ceeb,stroke:#4682b4,stroke-width:2px
@@ -118,5 +166,5 @@ graph TB
 
     class Users,Projects,Bids,Messages,Reviews,Categories,Transactions,Notifications entity
     class Creates,Submits,Receives,Sends,Contains,Has,Gives,Categorizes,Pays,Notifies relationship
-    class UserID,UserName,UserEmail,ProjectID,ProjectTitle,ProjectBudget,BidID,BidPrice,BidStatus,MessageID,MessageContent,ReviewID,ReviewRating,CategoryID,CategoryName,TransactionID,TransactionAmount,NotificationID,NotificationType attribute
+    class UserID,UserName,UserEmail,UserPassword,UserRole,UserBio,UserSkills,UserRating,UserLocation,UserVerified,ProjectID,ProjectTitle,ProjectDesc,ProjectBudgetMin,ProjectBudgetMax,ProjectDeadline,ProjectStatus,ProjectAttachment,ProjectViews,BidID,BidPrice,BidDuration,BidCoverLetter,BidStatus,MessageID,MessageContent,MessageDateSent,MessageIsRead,ReviewID,ReviewRating,ReviewComment,ReviewDateGiven,CategoryID,CategoryName,CategoryDesc,TransactionID,TransactionAmount,TransactionStatus,TransactionPaymentDate,NotificationID,NotificationType,NotificationMessage,NotificationIsRead attribute
 ```
