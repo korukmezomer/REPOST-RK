@@ -1,7 +1,8 @@
-# Entity Relationship Diagram - Freelancer Platform (Crow's Foot Notation)
+# Entity Relationship Diagram - Freelancer Platform (Chen Notation)
 
 ```mermaid
 erDiagram
+    %% Ana Varlıklar (Entities) - Dikdörtgenler
     Users {
         Long id PK
         String name
@@ -102,103 +103,118 @@ erDiagram
         DateTime deletedAt
     }
 
-    %% İlişki Varlıkları (Associative Entities)
-    User_Project {
-        Long userId FK
-        Long projectId FK
+    %% İlişkiler (Relationships) - Elmaslar
+    Creates {
+        DateTime createdAt
         String role
-        DateTime assignedAt
     }
 
-    Project_Bid {
-        Long projectId FK
-        Long bidId FK
+    Submits {
         DateTime submittedAt
+        String status
     }
 
-    User_Message {
-        Long senderId FK
-        Long receiverId FK
-        Long messageId FK
-        DateTime sentAt
-    }
-
-    Project_Message {
-        Long projectId FK
-        Long messageId FK
-        DateTime linkedAt
-    }
-
-    Project_Review {
-        Long projectId FK
-        Long reviewId FK
-        DateTime reviewedAt
-    }
-
-    User_Review {
-        Long fromUserId FK
-        Long toUserId FK
-        Long reviewId FK
-        DateTime reviewedAt
-    }
-
-    Category_Project {
-        Long categoryId FK
-        Long projectId FK
-        DateTime categorizedAt
-    }
-
-    User_Transaction {
-        Long payerId FK
-        Long receiverId FK
-        Long transactionId FK
-        DateTime processedAt
-    }
-
-    Project_Transaction {
-        Long projectId FK
-        Long transactionId FK
-        DateTime linkedAt
-    }
-
-    User_Notification {
-        Long userId FK
-        Long notificationId FK
+    Receives {
         DateTime receivedAt
+        String status
     }
 
-    %% Ana İlişkiler - Crow's Foot Notation
-    Users ||--o{ User_Project : "Bir kullanıcı birçok proje ilişkisi olabilir"
-    Projects ||--o{ User_Project : "Bir proje birçok kullanıcı ilişkisi olabilir"
+    Sends {
+        DateTime sentAt
+        String status
+    }
+
+    Contains {
+        DateTime linkedAt
+        String context
+    }
+
+    Has {
+        DateTime reviewedAt
+        String type
+    }
+
+    Gives {
+        DateTime givenAt
+        String type
+    }
+
+    Categorizes {
+        DateTime categorizedAt
+        String priority
+    }
+
+    Pays {
+        DateTime paidAt
+        String method
+    }
+
+    Notifies {
+        DateTime notifiedAt
+        String priority
+    }
+
+    %% Nitelikler (Attributes) - Ovalar
+    UserID {
+        Long value
+    }
+
+    ProjectID {
+        Long value
+    }
+
+    BidID {
+        Long value
+    }
+
+    MessageID {
+        Long value
+    }
+
+    ReviewID {
+        Long value
+    }
+
+    CategoryID {
+        Long value
+    }
+
+    TransactionID {
+        Long value
+    }
+
+    NotificationID {
+        Long value
+    }
+
+    %% Varlık-İlişki Bağlantıları
+    Users ||--o{ Creates : "Bir kullanıcı birçok proje oluşturabilir"
+    Projects ||--o{ Creates : "Bir proje bir kullanıcı tarafından oluşturulur"
     
-    Users ||--o{ Project_Bid : "Bir kullanıcı birçok teklif verebilir"
-    Projects ||--o{ Project_Bid : "Bir proje birçok teklif alabilir"
-    Bids ||--o{ Project_Bid : "Bir teklif birçok proje ilişkisi olabilir"
+    Users ||--o{ Submits : "Bir kullanıcı birçok teklif verebilir"
+    Bids ||--o{ Submits : "Bir teklif bir kullanıcı tarafından verilir"
     
-    Users ||--o{ User_Message : "Kullanıcı mesaj gönderebilir"
-    Users ||--o{ User_Message : "Kullanıcı mesaj alabilir"
-    Messages ||--o{ User_Message : "Bir mesaj birçok kullanıcı ilişkisi olabilir"
+    Projects ||--o{ Receives : "Bir proje birçok teklif alabilir"
+    Bids ||--o{ Receives : "Bir teklif bir proje için verilir"
     
-    Projects ||--o{ Project_Message : "Bir proje birçok mesaj içerebilir"
-    Messages ||--o{ Project_Message : "Bir mesaj birçok proje ilişkisi olabilir"
+    Users ||--o{ Sends : "Kullanıcı mesaj gönderebilir"
+    Messages ||--o{ Sends : "Mesaj bir kullanıcı tarafından gönderilir"
     
-    Projects ||--o{ Project_Review : "Bir proje birçok değerlendirme alabilir"
-    Reviews ||--o{ Project_Review : "Bir değerlendirme birçok proje ilişkisi olabilir"
+    Projects ||--o{ Contains : "Bir proje birçok mesaj içerebilir"
+    Messages ||--o{ Contains : "Mesaj bir projeye bağlı olabilir"
     
-    Users ||--o{ User_Review : "Kullanıcı değerlendirme verebilir"
-    Users ||--o{ User_Review : "Kullanıcı değerlendirme alabilir"
-    Reviews ||--o{ User_Review : "Bir değerlendirme birçok kullanıcı ilişkisi olabilir"
+    Projects ||--o{ Has : "Bir proje birçok değerlendirme alabilir"
+    Reviews ||--o{ Has : "Değerlendirme bir proje için verilir"
     
-    Categories ||--o{ Category_Project : "Bir kategori birçok proje barındırabilir"
-    Projects ||--o{ Category_Project : "Bir proje birçok kategoriye ait olabilir"
+    Users ||--o{ Gives : "Kullanıcı değerlendirme verebilir"
+    Reviews ||--o{ Gives : "Değerlendirme bir kullanıcı tarafından verilir"
     
-    Users ||--o{ User_Transaction : "Kullanıcı ödeme gönderebilir"
-    Users ||--o{ User_Transaction : "Kullanıcı ödeme alabilir"
-    Transactions ||--o{ User_Transaction : "Bir işlem birçok kullanıcı ilişkisi olabilir"
+    Categories ||--o{ Categorizes : "Bir kategori birçok proje barındırabilir"
+    Projects ||--o{ Categorizes : "Proje bir kategoriye ait olabilir"
     
-    Projects ||--|| Project_Transaction : "Proje başına bir işlem olabilir"
-    Transactions ||--|| Project_Transaction : "İşlem başına bir proje olabilir"
+    Users ||--o{ Pays : "Kullanıcı ödeme gönderebilir"
+    Transactions ||--o{ Pays : "İşlem bir kullanıcı tarafından yapılır"
     
-    Users ||--o{ User_Notification : "Her kullanıcı birçok bildirim alabilir"
-    Notifications ||--o{ User_Notification : "Bir bildirim birçok kullanıcıya gönderilebilir"
+    Users ||--o{ Notifies : "Her kullanıcı birçok bildirim alabilir"
+    Notifications ||--o{ Notifies : "Bildirim bir kullanıcıya gönderilir"
 ```
