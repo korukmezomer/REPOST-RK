@@ -24,44 +24,33 @@ graph TB
     Pays{"PAYS"}
     Notifies{"NOTIFIES"}
 
-    %% Nitelikler (Attributes) - Kompakt Ovalar
+    %% Nitelikler (Attributes) - Ultra Kompakt Ovalar
     UserID(["○ <u>UserID</u>"])
     UserName(["○ Name"])
     UserEmail(["○ Email"])
-    UserRole(["○ Role"])
-    UserSkills(["○ Skills"])
-    UserRating(["○ Rating"])
     
     ProjectID(["○ <u>ProjectID</u>"])
     ProjectTitle(["○ Title"])
-    ProjectDesc(["○ Description"])
     ProjectBudget(["○ Budget"])
-    ProjectDeadline(["○ Deadline"])
-    ProjectStatus(["○ Status"])
     
     BidID(["○ <u>BidID</u>"])
     BidPrice(["○ Price"])
-    BidDuration(["○ Duration"])
     BidStatus(["○ Status"])
     
     MessageID(["○ <u>MessageID</u>"])
     MessageContent(["○ Content"])
-    MessageDate(["○ DateSent"])
     
     ReviewID(["○ <u>ReviewID</u>"])
     ReviewRating(["○ Rating"])
-    ReviewComment(["○ Comment"])
     
     CategoryID(["○ <u>CategoryID</u>"])
     CategoryName(["○ Name"])
     
     TransactionID(["○ <u>TransactionID</u>"])
     TransactionAmount(["○ Amount"])
-    TransactionStatus(["○ Status"])
     
     NotificationID(["○ <u>NotificationID</u>"])
     NotificationType(["○ Type"])
-    NotificationMessage(["○ Message"])
 
     %% Varlık-İlişki Bağlantıları
     Users ---|"1"| Creates
@@ -94,44 +83,33 @@ graph TB
     Users ---|"1"| Notifies
     Notifies ---|"N"| Notifications
 
-    %% Nitelik Bağlantıları - Kompakt
+    %% Nitelik Bağlantıları - Ultra Kompakt
     Users --- UserID
     Users --- UserName
     Users --- UserEmail
-    Users --- UserRole
-    Users --- UserSkills
-    Users --- UserRating
 
     Projects --- ProjectID
     Projects --- ProjectTitle
-    Projects --- ProjectDesc
     Projects --- ProjectBudget
-    Projects --- ProjectDeadline
-    Projects --- ProjectStatus
 
     Bids --- BidID
     Bids --- BidPrice
-    Bids --- BidDuration
     Bids --- BidStatus
 
     Messages --- MessageID
     Messages --- MessageContent
-    Messages --- MessageDate
 
     Reviews --- ReviewID
     Reviews --- ReviewRating
-    Reviews --- ReviewComment
 
     Categories --- CategoryID
     Categories --- CategoryName
 
     Transactions --- TransactionID
     Transactions --- TransactionAmount
-    Transactions --- TransactionStatus
 
     Notifications --- NotificationID
     Notifications --- NotificationType
-    Notifications --- NotificationMessage
 
     %% Styling - Chen Notation Colors
     classDef entity fill:#87ceeb,stroke:#4682b4,stroke-width:2px
@@ -140,5 +118,5 @@ graph TB
 
     class Users,Projects,Bids,Messages,Reviews,Categories,Transactions,Notifications entity
     class Creates,Submits,Receives,Sends,Contains,Has,Gives,Categorizes,Pays,Notifies relationship
-    class UserID,UserName,UserEmail,UserRole,UserSkills,UserRating,ProjectID,ProjectTitle,ProjectDesc,ProjectBudget,ProjectDeadline,ProjectStatus,BidID,BidPrice,BidDuration,BidStatus,MessageID,MessageContent,MessageDate,ReviewID,ReviewRating,ReviewComment,CategoryID,CategoryName,TransactionID,TransactionAmount,TransactionStatus,NotificationID,NotificationType,NotificationMessage attribute
+    class UserID,UserName,UserEmail,ProjectID,ProjectTitle,ProjectBudget,BidID,BidPrice,BidStatus,MessageID,MessageContent,ReviewID,ReviewRating,CategoryID,CategoryName,TransactionID,TransactionAmount,NotificationID,NotificationType attribute
 ```
